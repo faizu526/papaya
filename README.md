@@ -39,7 +39,7 @@ Release signing cert SHA-256: `F8:B3:B2:F8:4A:50:EE:4E:87:4B:3E:3E:D9:83:02:7C:4
 ## Build from source
 
 ```sh
-git clone https://github.com/USER/papaya-vault.git
+git clone https://github.com/faizu526/papaya.git
 cd papaya-vault
 npm install
 npx cap sync android

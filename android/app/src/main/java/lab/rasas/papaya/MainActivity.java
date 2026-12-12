@@ -12,7 +12,10 @@ public class MainActivity extends BridgeActivity {
 
     private void applyFlagSecureFromPrefs(String phase) {
         SharedPreferences prefs = getSharedPreferences(PapayaSecurityPlugin.PREFS, 0);
-        boolean blockScreenshots = prefs.getBoolean(PapayaSecurityPlugin.KEY_SCREENSHOT_BLOCK, true);
+        // Default FALSE — screenshot block is OPT-IN. User turns it on from Settings when they want it.
+        // (Previous default was TRUE which locked users out of taking any screenshots unless they could
+        // navigate to Settings, which some users couldn't find.)
+        boolean blockScreenshots = prefs.getBoolean(PapayaSecurityPlugin.KEY_SCREENSHOT_BLOCK, false);
         Log.i(TAG, phase + ": blockScreenshots=" + blockScreenshots);
         if (blockScreenshots) {
             getWindow().setFlags(

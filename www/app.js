@@ -303,7 +303,7 @@
   /* ===== Settings system ===== */
   var SETTINGS_KEY = "papaya_settings_v1";
   var defaultSettings = {
-    screenshotBlock: true,
+    screenshotBlock: false,  // opt-in; user enables from Settings
     idleLockMs: 5 * 60 * 1000,
     bgGraceMs: 15000,
     haptics: true,

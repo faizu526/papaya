@@ -54,7 +54,7 @@ public class PapayaSecurityPlugin extends Plugin {
         final Activity act = getActivity();
         if (act == null) { call.reject("No activity"); return; }
         SharedPreferences prefs = act.getSharedPreferences(PREFS, 0);
-        boolean enabled = prefs.getBoolean(KEY_SCREENSHOT_BLOCK, true);
+        boolean enabled = prefs.getBoolean(KEY_SCREENSHOT_BLOCK, false);
         JSObject r = new JSObject();
         r.put("enabled", enabled);
         call.resolve(r);
