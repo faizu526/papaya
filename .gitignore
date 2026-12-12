@@ -1,0 +1,32 @@
+# Release secrets — NEVER commit
+_release/
+android/keystore.properties
+*.jks
+*.keystore
+
+# Android build artifacts
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/
+android/app/release/
+android/app/debug/
+android/.idea/
+android/*.iml
+android/captures/
+android/app/src/main/assets/public/
+
+# Node
+node_modules/
+
+# APK artifacts
+*.apk
+*.aab
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Smoke screenshots / scratch
+_*.png

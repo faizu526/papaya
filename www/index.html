@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+<meta name="theme-color" content="#0b1220" />
+<meta name="color-scheme" content="dark" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="referrer" content="no-referrer" />
+<title>Papaya Vault</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="stylesheet" href="styles.css" />
+
+<!-- Inline, bulletproof error boundary: if anything throws before app.js binds, user sees it -->
+<script>
+(function () {
+  var showErr = function (txt) {
+    var e = document.getElementById("errBoundary");
+    if (!e) { var tries = 0, t = setInterval(function(){ var el = document.getElementById("errBoundary"); if (el) { clearInterval(t); el.classList.add("show"); el.querySelector(".body").textContent = txt; } if (++tries > 40) clearInterval(t); }, 50); return; }
+    e.classList.add("show"); e.querySelector(".body").textContent = txt;
+  };
+  window.addEventListener("error", function (ev) {
+    showErr("[error] " + (ev.message || "") + "\n" + (ev.filename || "") + ":" + (ev.lineno || "") + "\n" + (ev.error && ev.error.stack ? ev.error.stack.substring(0,800) : ""));
+  });
+  window.addEventListener("unhandledrejection", function (ev) {
+    var r = ev.reason;
+    showErr("[promise] " + (r && r.message ? r.message : String(r)) + (r && r.stack ? "\n" + r.stack.substring(0,800) : ""));
+  });
+})();
+</script>
+
+<!-- Vendored deps (no network needed, offline-first) -->
+<script src="vendor/hash-wasm-argon2.js"></script>
+<script src="vendor/qrcode-mini.js"></script>
+
+<!-- Inline SVG logo defs (referenced by <use>) -->
+<!-- brand = papaya-brand.png -->
+
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div id="noise" aria-hidden="true"></div>
+
+<!-- Error boundary -->
+<div id="errBoundary"><button class="close" onclick="this.parentNode.classList.remove('show')">×</button><div class="body"></div></div>
+
+<!-- Toast host -->
+<div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Global loader -->
+<div id="loader" class="loader" role="status" aria-hidden="true">
+  <div class="ring"></div>
+  <div class="text" id="loaderText">Working…</div>
+</div>
+
+<!-- Confirm modal -->
+<div id="modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">Confirm</h3>
+    <p id="modalBody">Are you sure?</p>
+    <div class="btns">
+      <button type="button" class="ghost" id="modalCancel">Cancel</button>
+      <button type="button" class="danger" id="modalOk">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOCK SCREEN -->
+<section id="lock" class="screen active" aria-label="Lock screen">
+  <div class="brand">
+    <div class="sigil-wrap"><img src="papaya-brand.png" alt="Papaya" draggable="false"></div>
+    <h1>PAPAYA</h1>
+    <p class="tag">Forged · Local · Zero-knowledge</p>
+  </div>
+
+  <form id="unlockForm" class="card plate riveted">
+    <div class="rivets"><span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span></div>
+    <div class="field">
+      <label for="pw">Master passphrase</label>
+      <div class="pw-wrap">
+        <input id="pw" type="password" autocomplete="current-password" required minlength="8" />
+        <button type="button" class="pw-toggle" data-toggle="pw">Show</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="otp">Authenticator code</label>
+      <input id="otp" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="6 digits" autocomplete="one-time-code" />
+    </div>
+    <button id="unlockBtn" type="submit" class="primary">Unlock Vault</button>
+    <button id="enrollBtn" type="button" class="ghost">First-time setup</button>
+    <p id="lockMsg" class="msg" aria-live="polite"></p>
+  </form>
+</section>
+
+<!-- ENROLLMENT -->
+<section id="enroll" class="screen" aria-label="Enrollment">
+  <div class="brand enroll-brand">
+    <div class="sigil-wrap"><img src="papaya-brand.png" alt="Papaya" draggable="false"></div>
+    <h1>PAPAYA</h1>
+    <p class="tag">First-time setup</p>
+  </div>
+  <div class="card plate riveted wide">
+    <div class="rivets"><span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span></div>
+    <h2>Forge a new vault</h2>
+    <p class="muted">No email. No phone. Only your passphrase and an authenticator code protect this vault.</p>
+    <div class="field">
+      <label for="newPw">New master passphrase (min 10 chars)</label>
+      <div class="pw-wrap">
+        <input id="newPw" type="password" minlength="10" autocomplete="new-password" required />
+        <button type="button" class="pw-toggle" data-toggle="newPw">Show</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="newPw2">Repeat passphrase</label>
+      <div class="pw-wrap">
+        <input id="newPw2" type="password" minlength="10" autocomplete="new-password" required />
+        <button type="button" class="pw-toggle" data-toggle="newPw2">Show</button>
+      </div>
+    </div>
+    <div class="enroll-totp">
+      <div class="qr-box">
+        <p class="muted small" style="text-align:center">Scan with any TOTP app<br/>(Aegis, Raivo, Google Authenticator)</p>
+        <canvas id="qr" width="220" height="220" aria-label="TOTP QR code"></canvas>
+        <button type="button" class="secret-chip mono" id="secretText" title="Tap to copy">…</button>
+      </div>
+      <div class="field grow">
+        <label for="enrollOtp">Enter code from the app to confirm</label>
+        <input id="enrollOtp" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="6 digits" autocomplete="one-time-code" />
+        <button id="finishEnrollBtn" type="button" class="primary">Create vault</button>
+        <button id="backToLockBtn" type="button" class="ghost">Back to unlock</button>
+        <p id="enrollMsg" class="msg" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VAULT -->
+<section id="vault" class="screen" aria-label="Vault">
+  <header class="topbar plate">
+    <div class="sigil-wrap small" aria-hidden="true"><img src="papaya-brand.png" alt="Papaya" draggable="false"></div>
+    <h2 class="title">PAPAYA</h2>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="images" class="tab active">Images<span class="chip" data-chip="images">0</span></button>
+      <button role="tab" data-tab="videos" class="tab">Videos<span class="chip" data-chip="videos">0</span></button>
+      <button role="tab" data-tab="files"  class="tab">Files<span class="chip" data-chip="files">0</span></button>
+      <button role="tab" data-tab="notes"  class="tab">Notes<span class="chip" data-chip="notes">0</span></button>
+      <button role="tab" data-tab="locker" class="tab locker">Locker</button>
+      <button role="tab" data-tab="settings" class="tab">Settings</button>
+    </nav>
+    <div class="actions">
+      <button id="addBtn"  class="primary small" aria-label="Add file">+ Add</button>
+      <button id="lockBtn" class="ghost  small" aria-label="Lock vault">Lock</button>
+    </div>
+  </header>
+
+  <main id="tabViews">
+    <div class="view active" data-view="images">
+      <div class="searchbar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>
+        <input type="search" data-search="images" placeholder="Search images…" />
+        <span class="count" data-count="images">0</span>
+      </div>
+      <div class="grid" id="grid-images"></div>
+      <div class="empty" data-empty="images"><div class="icon">🖼</div><div>No images yet</div><div class="hint">Tap + Add to import from your device.</div></div>
+    </div>
+
+    <div class="view" data-view="videos">
+      <div class="searchbar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>
+        <input type="search" data-search="videos" placeholder="Search videos…" />
+        <span class="count" data-count="videos">0</span>
+      </div>
+      <div class="grid" id="grid-videos"></div>
+      <div class="empty" data-empty="videos"><div class="icon">🎞</div><div>No videos yet</div><div class="hint">Add MP4, WebM, MOV — stored encrypted.</div></div>
+    </div>
+
+    <div class="view" data-view="files">
+      <div class="searchbar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>
+        <input type="search" data-search="files" placeholder="Search files…" />
+        <span class="count" data-count="files">0</span>
+      </div>
+      <div class="list" id="grid-files"></div>
+      <div class="empty" data-empty="files"><div class="icon">📄</div><div>No files yet</div><div class="hint">Documents, archives, keys — anything.</div></div>
+    </div>
+
+    <div class="view" data-view="notes">
+      <div class="notes-wrap">
+        <div class="note-head">
+          <label for="notePad" style="margin:0">Compose</label>
+          <div class="status" id="noteStatus"><span class="dot"></span><span class="label">New note</span></div>
+          <div class="btns">
+            <button id="newNote" class="ghost xs" type="button">New</button>
+            <button id="saveNote" class="primary small" type="button">Save note</button>
+          </div>
+        </div>
+        <textarea id="notePad" placeholder="Write an encrypted note… (auto-saves 1s after you stop typing)"></textarea>
+      </div>
+      <div class="searchbar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>
+        <input type="search" data-search="notes" placeholder="Search notes…" />
+        <span class="count" data-count="notes">0</span>
+      </div>
+      <div class="list" id="grid-notes"></div>
+      <div class="empty" data-empty="notes"><div class="icon">📝</div><div>No notes yet</div><div class="hint">Saved notes are encrypted per-entry.</div></div>
+    </div>
+
+    <div class="view" data-view="locker">
+      <div id="lockerGate" class="card plate riveted">
+        <div class="rivets"><span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span></div>
+        <h3>Safety locker</h3>
+        <p class="muted">Second passphrase required. Items here are invisible until unlocked.</p>
+        <div class="field">
+          <label for="lockerPw">Locker passphrase</label>
+          <div class="pw-wrap">
+            <input id="lockerPw" type="password" placeholder="Locker passphrase" minlength="8" />
+            <button type="button" class="pw-toggle" data-toggle="lockerPw">Show</button>
+          </div>
+        </div>
+        <button id="openLocker" type="button" class="copper">Open locker</button>
+        <p id="lockerMsg" class="msg" aria-live="polite"></p>
+      </div>
+      <div id="lockerBody" style="display:none">
+        <div class="searchbar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>
+          <input type="search" data-search="locker" placeholder="Search locker…" />
+          <span class="count" data-count="locker">0</span>
+          <button id="closeLocker" class="ghost xs" type="button" style="margin-left:6px">Close</button>
+        </div>
+        <div class="grid" id="grid-locker"></div>
+        <div class="empty" data-empty="locker"><div class="icon">🔒</div><div>Locker is empty</div><div class="hint">Add items while this tab is active.</div></div>
+      </div>
+    </div>
+
+    <div class="view" data-view="settings">
+      <div class="settings-wrap">
+
+        <div class="setting-section plate">
+          <div class="rivets"><span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span></div>
+          <h3>Permissions</h3>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Camera</div>
+              <div class="setting-sub" data-perm="camera">Check status</div>
+            </div>
+            <span class="perm-badge" data-perm-badge="camera">—</span>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Photos &amp; videos</div>
+              <div class="setting-sub" data-perm="mediaImages">Check status</div>
+            </div>
+            <span class="perm-badge" data-perm-badge="mediaImages">—</span>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Notifications</div>
+              <div class="setting-sub" data-perm="notifications">Check status</div>
+            </div>
+            <span class="perm-badge" data-perm-badge="notifications">—</span>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Biometric &middot; Vibration &middot; Internet</div>
+              <div class="setting-sub">Install-time. Always granted when hardware available.</div>
+            </div>
+            <span class="perm-badge granted">Granted</span>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Grant all needed</div>
+              <div class="setting-sub">Opens Android prompt for camera, photos, notifications.</div>
+            </div>
+            <button class="primary small" id="requestPerms">Request</button>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Open system app settings</div>
+              <div class="setting-sub">Change any denied permission from App info.</div>
+            </div>
+            <button class="ghost small" id="openAppSettings">Open</button>
+          </div>
+        </div>
+
+        <div class="setting-section plate">
+          <div class="rivets"><span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span></div>
+          <h3>Security</h3>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Block screenshots &amp; screen recording</div>
+              <div class="setting-sub">Prevents other apps and the system from capturing anything inside Papaya. Recommended ON.</div>
+            </div>
+            <label class="toggle"><input type="checkbox" data-setting="screenshotBlock" checked><span class="slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Auto-lock after inactivity</div>
+              <div class="setting-sub">Lock the vault if you haven't interacted for this long.</div>
+            </div>
+            <select data-setting="idleLockMs" class="select">
+              <option value="60000">1 minute</option>
+              <option value="180000">3 minutes</option>
+              <option value="300000" selected>5 minutes</option>
+              <option value="600000">10 minutes</option>
+              <option value="1800000">30 minutes</option>
+              <option value="0">Never (not recommended)</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Background lock grace</div>
+              <div class="setting-sub">How long after the app goes to background before auto-locking.</div>
+            </div>
+            <select data-setting="bgGraceMs" class="select">
+              <option value="0">Immediate</option>
+              <option value="5000">5 seconds</option>
+              <option value="15000" selected>15 seconds</option>
+              <option value="60000">1 minute</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setting-section plate">
+          <div class="rivets"><span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span></div>
+          <h3>Feel</h3>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Haptic feedback</div>
+              <div class="setting-sub">Short vibration on tap, unlock, delete.</div>
+            </div>
+            <label class="toggle"><input type="checkbox" data-setting="haptics" checked><span class="slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Reduced motion</div>
+              <div class="setting-sub">Disable fades, skeleton sweeps, non-essential animations.</div>
+            </div>
+            <label class="toggle"><input type="checkbox" data-setting="reducedMotion"><span class="slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Autosave notes</div>
+              <div class="setting-sub">Save notes 1s after you stop typing. Off = Save button only.</div>
+            </div>
+            <label class="toggle"><input type="checkbox" data-setting="autosaveNotes" checked><span class="slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Thumbnail cache budget</div>
+              <div class="setting-sub">How much RAM thumbnails may use before old ones are evicted.</div>
+            </div>
+            <select data-setting="blobBudgetMb" class="select">
+              <option value="100">100 MB</option>
+              <option value="300" selected>300 MB</option>
+              <option value="500">500 MB</option>
+              <option value="1000">1 GB</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setting-section plate">
+          <div class="rivets"><span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span></div>
+          <h3>Storage</h3>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Vault usage</div>
+              <div class="setting-sub" id="storageUsage">Unlock the vault to see usage</div>
+            </div>
+            <button class="ghost small" id="refreshStorage">Refresh</button>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Clear thumbnail cache</div>
+              <div class="setting-sub">Free the in-memory decrypted thumbnails. Vault data stays safe.</div>
+            </div>
+            <button class="ghost small" id="clearCache">Clear</button>
+          </div>
+          <div class="setting-row danger-row">
+            <div class="setting-info">
+              <div class="setting-title">Erase this vault</div>
+              <div class="setting-sub">Destroy every encrypted blob, note, index entry and vault metadata on this device. Cannot be undone.</div>
+            </div>
+            <button class="danger small" id="nukeVault">Erase</button>
+          </div>
+        </div>
+
+        <div class="setting-section plate">
+          <div class="rivets"><span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span></div>
+          <h3>About</h3>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Papaya Vault</div>
+              <div class="setting-sub">v1.0 &middot; zero-knowledge, offline-first.<br/>Argon2id &middot; AES-256-GCM &middot; TOTP 2FA &middot; FLAG_SECURE</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <button id="fab" class="fab" aria-label="Add">+</button>
+
+  <input id="pickFile" type="file" multiple hidden />
+</section>
+
+<!-- Preview overlay -->
+<div id="preview" class="overlay" hidden>
+  <button class="closeX" id="closePrev" aria-label="Close">×</button>
+  <div class="prev-body" id="prevBody"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

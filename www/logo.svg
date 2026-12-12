@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Outer dark navy "bevel" ring (not silver — matches reference) -->
+    <radialGradient id="ring-metal" cx="38%" cy="28%" r="80%">
+      <stop offset="0%"  stop-color="#1e2a42"/>
+      <stop offset="45%" stop-color="#13203a"/>
+      <stop offset="100%" stop-color="#06091a"/>
+    </radialGradient>
+    <!-- Subtle top sheen on the ring -->
+    <linearGradient id="ring-spec" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.3"/>
+    </linearGradient>
+    <!-- Inner recess: slightly lifted navy so rivets + seeds read -->
+    <radialGradient id="recess" cx="50%" cy="40%" r="75%">
+      <stop offset="0%"  stop-color="#1f2b44"/>
+      <stop offset="55%" stop-color="#121a2d"/>
+      <stop offset="100%" stop-color="#070b18"/>
+    </radialGradient>
+    <linearGradient id="seed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#000000"/>
+      <stop offset="60%" stop-color="#6a4a1c"/>
+      <stop offset="100%" stop-color="#2a1a0a"/>
+    </linearGradient>
+    <!-- Pale blue rivet dot -->
+    <radialGradient id="rivet" cx="35%" cy="30%" r="80%">
+      <stop offset="0%"  stop-color="#b4c4db"/>
+      <stop offset="60%" stop-color="#5d7797"/>
+      <stop offset="100%" stop-color="#2d3e5c"/>
+    </radialGradient>
+    <!-- Wavy layered depth shadow around the whole medallion -->
+    <filter id="wavy-shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14" result="b1"/>
+      <feOffset in="b1" dy="14" result="o1"/>
+      <feColorMatrix in="o1" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.6 0" result="s1"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b2"/>
+      <feOffset in="b2" dy="4" result="o2"/>
+      <feColorMatrix in="o2" values="0 0 0 0 0.37  0 0 0 0 0.47  0 0 0 0 0.68  0 0 0 0.4 0" result="s2"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="24" result="b3"/>
+      <feColorMatrix in="b3" values="0 0 0 0 0.28  0 0 0 0 0.45  0 0 0 0 0.7  0 0 0 0.5 0" result="s3"/>
+      <feMerge>
+        <feMergeNode in="s3"/>
+        <feMergeNode in="s1"/>
+        <feMergeNode in="s2"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#wavy-shadow)">
+    <!-- Outer disc = dark navy -->
+    <circle cx="256" cy="256" r="228" fill="url(#ring-metal)"/>
+    <circle cx="256" cy="256" r="228" fill="url(#ring-spec)" opacity="0.9"/>
+    <!-- Solid thick black outer stroke -->
+    <circle cx="256" cy="256" r="228" fill="none" stroke="#000000" stroke-width="10"/>
+    <!-- Inner recess disc -->
+    <circle cx="256" cy="256" r="178" fill="url(#recess)"/>
+    <!-- Dark ring between bevel and recess -->
+    <circle cx="256" cy="256" r="178" fill="none" stroke="#000000" stroke-width="3"/>
+
+    <!-- Pale-blue rivet dots along inner recess edge (8 spots) -->
+    <g>
+      <circle cx="256" cy="86"  r="5" fill="url(#rivet)"/>
+      <circle cx="376" cy="136" r="5" fill="url(#rivet)"/>
+      <circle cx="426" cy="256" r="5" fill="url(#rivet)"/>
+      <circle cx="376" cy="376" r="5" fill="url(#rivet)"/>
+      <circle cx="256" cy="426" r="5" fill="url(#rivet)"/>
+      <circle cx="136" cy="376" r="5" fill="url(#rivet)"/>
+      <circle cx="86"  cy="256" r="5" fill="url(#rivet)"/>
+      <circle cx="136" cy="136" r="5" fill="url(#rivet)"/>
+    </g>
+
+    <!-- Copper seed cluster below the P -->
+    <g transform="translate(256 320)" fill="url(#seed)" stroke="#0a0500" stroke-width="0.5">
+      <circle cx="-14" cy="0"  r="5"/>
+      <circle cx="0"   cy="4"  r="5"/>
+      <circle cx="14"  cy="0"  r="5"/>
+      <circle cx="-7"  cy="-8" r="4.5"/>
+      <circle cx="7"   cy="-8" r="4.5"/>
+      <circle cx="22"  cy="-5" r="4"/>
+      <circle cx="-22" cy="-5" r="4"/>
+      <circle cx="-16" cy="12" r="4"/>
+      <circle cx="2"   cy="14" r="4"/>
+      <circle cx="18"  cy="12" r="4"/>
+      <circle cx="-30" cy="4"  r="3.5"/>
+      <circle cx="28"  cy="5"  r="3.5"/>
+    </g>
+
+    <!-- Bold SOLID BLACK "P" letter — flat, no gradient -->
+    <g transform="translate(256 248)">
+      <path d="M -72 -130
+               L -72 68
+               L -22 68
+               L -22 8
+               L 36 8
+               C 100 8 122 -32 122 -62
+               C 122 -104 88 -130 22 -130
+               Z
+               M -22 -92
+               L 20 -92
+               C 60 -92 78 -82 78 -62
+               C 78 -46 60 -36 20 -36
+               L -22 -36
+               Z"
+            fill="#000000"
+            stroke="#000000"
+            stroke-width="2"
+            stroke-linejoin="round"/>
+    </g>
+
+    <!-- Faint top sheen on the whole medallion -->
+    <ellipse cx="200" cy="140" rx="140" ry="36" fill="#ffffff" opacity="0.06"/>
+  </g>
+</svg>

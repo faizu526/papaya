@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Papaya Vault — Privacy Policy</title>
+<style>
+  body{font:16px/1.65 system-ui,-apple-system,Segoe UI,Inter,Roboto,sans-serif;max-width:720px;margin:0 auto;padding:40px 24px;color:#1a2538;background:#f6f8fc}
+  h1,h2{font-family:Georgia,serif;color:#0b1220;letter-spacing:.01em}
+  h1{font-size:28px;margin-bottom:4px}
+  .meta{color:#6a7993;font-size:13px;margin-bottom:28px}
+  h2{font-size:20px;margin-top:32px;padding-bottom:6px;border-bottom:1px solid #d9e0ea}
+  ul{padding-left:22px}
+  li{margin-bottom:8px}
+  .tldr{background:#e8edf5;border-left:4px solid #5d7797;padding:16px 20px;border-radius:6px;margin:20px 0}
+  code{background:#e8edf5;padding:2px 6px;border-radius:4px;font-size:14px}
+  a{color:#3a4f72}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid #d9e0ea;color:#6a7993;font-size:13px}
+</style>
+</head>
+<body>
+  <h1>Papaya Vault — Privacy Policy</h1>
+  <div class="meta">Last updated: December 12, 2026</div>
+
+  <div class="tldr">
+    <strong>TL;DR:</strong> Papaya Vault stores everything encrypted on your device. Nothing is sent to any server. We collect zero data. There is no account, no login server, no telemetry, no ads.
+  </div>
+
+  <h2>Who we are</h2>
+  <p>Papaya Vault ("the app") is a free, open-source Android application for storing images, videos, files and notes encrypted on your device. Package ID: <code>lab.rasas.papaya</code>.</p>
+
+  <h2>Data we collect</h2>
+  <p><strong>None.</strong> The app does not collect, transmit, or share any personal data. Specifically:</p>
+  <ul>
+    <li>No account registration. No email, phone number, or any identifier is required.</li>
+    <li>No analytics, crash reporting, or telemetry.</li>
+    <li>No advertising networks, no tracking SDKs.</li>
+    <li>No cloud sync. Your encrypted vault lives in the app's private storage on your device only.</li>
+    <li>The app has no network server or API — internet is only used for the initial app download and (optionally) future app updates.</li>
+  </ul>
+
+  <h2>Data stored on your device</h2>
+  <p>All vault content is encrypted with <strong>AES-256-GCM</strong> using a key derived from your master passphrase via <strong>Argon2id</strong> (memory-hard, resistant to GPU attacks). The derived key never leaves your device. A second passphrase protects the optional Safety Locker.</p>
+  <p>Vault data lives in the app's private IndexedDB store at <code>/data/data/lab.rasas.papaya/</code>, accessible only to the app itself. Uninstalling the app or using Android's "Clear data" option permanently destroys everything.</p>
+
+  <h2>Permissions</h2>
+  <ul>
+    <li><strong>Camera</strong> — Optional, for scanning authenticator QR codes in a future update.</li>
+    <li><strong>Photos, videos, audio</strong> — To let you import files into your encrypted vault. The app reads only what you explicitly select; nothing is scanned or indexed in the background.</li>
+    <li><strong>Notifications</strong> — For auto-lock and background-lock prompts, if you enable them.</li>
+    <li><strong>Vibration</strong> — Haptic feedback on actions (can be disabled in Settings).</li>
+    <li><strong>Biometric / Fingerprint</strong> — Available for future unlock-with-biometrics support.</li>
+    <li><strong>Internet</strong> — Declared because Android's WebView requires it; the app itself makes no network requests at runtime.</li>
+  </ul>
+
+  <h2>Screenshots &amp; screen recording</h2>
+  <p>By default the app sets <code>FLAG_SECURE</code> on its window, which prevents screenshots, screen recording, and display mirroring from capturing vault content. You can turn this off in Settings &rarr; Security.</p>
+
+  <h2>Children</h2>
+  <p>The app is not directed at children under 13. We do not knowingly collect any data from anyone, regardless of age.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy changes, the new version will be published at the same URL with an updated "Last updated" date.</p>
+
+  <h2>Contact</h2>
+  <p>Issues or questions: open an issue at the project's GitHub repository, or email the developer.</p>
+
+  <footer>
+    Papaya Vault is open source. The source code is the ultimate verification that this policy is accurate — all crypto and storage code is auditable.
+  </footer>
+</body>
+</html>

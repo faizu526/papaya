@@ -1,0 +1,92 @@
+<!-- Papaya seed-cluster STAMP: faded embossed watermark used as a background sticker -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" opacity="0.55">
+  <defs>
+    <!-- Stamp ink gradient — faded steel-blue to warm copper undertone -->
+    <radialGradient id="stamp-ink" cx="50%" cy="50%" r="55%">
+      <stop offset="0%"  stop-color="#9fb4d4" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#5d7797" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1a2538" stop-opacity="0.0"/>
+    </radialGradient>
+    <linearGradient id="seed-ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#e3b267" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#8a6630" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#3a2a14" stop-opacity="0.35"/>
+    </linearGradient>
+    <!-- Emboss glow for depth -->
+    <filter id="emboss" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="b"/>
+      <feOffset in="b" dx="0" dy="2" result="o"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Subtle grunge: rough edges on dots -->
+    <filter id="grunge" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2"/>
+    </filter>
+  </defs>
+
+  <!-- Outer faded aura disc -->
+  <circle cx="300" cy="300" r="280" fill="url(#stamp-ink)"/>
+
+  <!-- Thin dashed outer ring (like a wax-seal stamp edge) -->
+  <circle cx="300" cy="300" r="260" fill="none" stroke="#9fb4d4" stroke-width="1.2" opacity="0.28" stroke-dasharray="6 10"/>
+  <circle cx="300" cy="300" r="250" fill="none" stroke="#9fb4d4" stroke-width="0.6" opacity="0.18"/>
+
+  <!-- Seed cluster, same motif as in the P logo, large and spread -->
+  <g transform="translate(300 300)" fill="url(#seed-ink)" stroke="#2a1a0a" stroke-width="0.4" stroke-opacity="0.45" filter="url(#emboss)">
+    <!-- Inner ring -->
+    <circle cx="0"    cy="-60" r="14"/>
+    <circle cx="52"   cy="-30" r="14"/>
+    <circle cx="52"   cy="30"  r="14"/>
+    <circle cx="0"    cy="60"  r="14"/>
+    <circle cx="-52"  cy="30"  r="14"/>
+    <circle cx="-52"  cy="-30" r="14"/>
+    <!-- Mid ring -->
+    <circle cx="0"    cy="-110" r="12"/>
+    <circle cx="95"   cy="-55"  r="12"/>
+    <circle cx="95"   cy="55"   r="12"/>
+    <circle cx="0"    cy="110"  r="12"/>
+    <circle cx="-95"  cy="55"   r="12"/>
+    <circle cx="-95"  cy="-55"  r="12"/>
+    <!-- Mid-ring staggered -->
+    <circle cx="50"   cy="-90"  r="10"/>
+    <circle cx="105"  cy="0"    r="10"/>
+    <circle cx="50"   cy="90"   r="10"/>
+    <circle cx="-50"  cy="90"   r="10"/>
+    <circle cx="-105" cy="0"    r="10"/>
+    <circle cx="-50"  cy="-90"  r="10"/>
+    <!-- Outer ring -->
+    <circle cx="0"    cy="-160" r="9"/>
+    <circle cx="80"   cy="-140" r="9"/>
+    <circle cx="140"  cy="-80"  r="9"/>
+    <circle cx="160"  cy="0"    r="9"/>
+    <circle cx="140"  cy="80"   r="9"/>
+    <circle cx="80"   cy="140"  r="9"/>
+    <circle cx="0"    cy="160"  r="9"/>
+    <circle cx="-80"  cy="140"  r="9"/>
+    <circle cx="-140" cy="80"   r="9"/>
+    <circle cx="-160" cy="0"    r="9"/>
+    <circle cx="-140" cy="-80"  r="9"/>
+    <circle cx="-80"  cy="-140" r="9"/>
+    <!-- Center cluster -->
+    <circle cx="0"   cy="0"   r="10"/>
+    <circle cx="-20" cy="-15" r="8"/>
+    <circle cx="22"  cy="-10" r="8"/>
+    <circle cx="20"  cy="18"  r="8"/>
+    <circle cx="-18" cy="20"  r="8"/>
+  </g>
+
+  <!-- Subtle "PAPAYA" stamped arc text (very faded, decorative only) -->
+  <defs>
+    <path id="stamp-arc" d="M 300 300 m -215 0 a 215 215 0 1 1 430 0"/>
+  </defs>
+  <text font-family="Georgia,'Times New Roman',serif"
+        font-size="26" letter-spacing="14" fill="#9fb4d4" fill-opacity="0.28"
+        text-anchor="middle">
+    <textPath href="#stamp-arc" startOffset="50%">PAPAYA · VAULT · FORGED</textPath>
+  </text>
+</svg>

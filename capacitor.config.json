@@ -1,0 +1,10 @@
+{
+  "appId": "lab.rasas.papaya",
+  "appName": "Papaya",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#050914"
+  }
+}

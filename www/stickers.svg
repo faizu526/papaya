@@ -1,0 +1,105 @@
+<!-- Scattered papaya sticker pattern — many small papaya-half + seed icons at low opacity -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" width="800" height="1200">
+  <defs>
+    <!-- Small papaya-half sticker: half-oval shell + 5 seed dots -->
+    <g id="pap-sticker">
+      <path d="M -22 10 C -22 -12 22 -16 22 7 C 22 18 10 23 0 23 C -14 23 -22 19 -22 10 Z"
+            fill="#405677" stroke="#1a2538" stroke-width="1" opacity="0.62"/>
+      <circle cx="-11" cy="12" r="2.4" fill="#000000"/>
+      <circle cx="-4"  cy="15" r="2.4" fill="#000000"/>
+      <circle cx="4"   cy="15" r="2.4" fill="#000000"/>
+      <circle cx="11"  cy="12" r="2.4" fill="#000000"/>
+      <circle cx="0"   cy="8"  r="2.1" fill="#0a0a12"/>
+    </g>
+    <!-- Tiny seed cluster sticker -->
+    <g id="seed-sticker">
+      <circle cx="-4" cy="0" r="2.6" fill="#000000" opacity="0.7"/>
+      <circle cx="0"  cy="2" r="2.6" fill="#000000" opacity="0.7"/>
+      <circle cx="4"  cy="0" r="2.6" fill="#000000" opacity="0.7"/>
+      <circle cx="-2" cy="-3" r="2.3" fill="#0a0a12" opacity="0.7"/>
+      <circle cx="2"  cy="-3" r="2.3" fill="#0a0a12" opacity="0.7"/>
+    </g>
+    <!-- Tiny ring sticker -->
+    <g id="ring-sticker">
+      <circle cx="0" cy="0" r="9" fill="none" stroke="#5d7797" stroke-width="1.2" opacity="0.5" stroke-dasharray="2 3"/>
+      <circle cx="0" cy="0" r="2" fill="#5d7797" opacity="0.6"/>
+    </g>
+    <!-- Dot bullet -->
+    <g id="dot-sticker">
+      <circle cx="0" cy="0" r="1.8" fill="#8aa0bd" opacity="0.5"/>
+    </g>
+  </defs>
+
+  <!-- Scatter: multiple instances at varied positions, rotations, sizes.
+       Pattern tiles across 800x1200 — repeats seamlessly via SVG background-repeat. -->
+
+  <!-- Row A: upper band -->
+  <use href="#pap-sticker" transform="translate(70 90)  rotate(-12) scale(1.2)"/>
+  <use href="#seed-sticker" transform="translate(180 60)  rotate(20)  scale(1.6)"/>
+  <use href="#ring-sticker" transform="translate(290 110) rotate(0)   scale(0.9)"/>
+  <use href="#pap-sticker" transform="translate(410 80)  rotate(25)  scale(0.9)"/>
+  <use href="#dot-sticker" transform="translate(500 50)  scale(1.6)"/>
+  <use href="#seed-sticker" transform="translate(580 120) rotate(-30) scale(1.2)"/>
+  <use href="#pap-sticker" transform="translate(680 70)  rotate(15)  scale(1.1)"/>
+  <use href="#ring-sticker" transform="translate(740 160) rotate(0)   scale(1.3)"/>
+
+  <!-- Row B -->
+  <use href="#seed-sticker" transform="translate(40 220)  rotate(40)  scale(1.3)"/>
+  <use href="#ring-sticker" transform="translate(130 260) rotate(0)   scale(1.1)"/>
+  <use href="#pap-sticker" transform="translate(240 210) rotate(-25) scale(1.4)"/>
+  <use href="#dot-sticker" transform="translate(330 250) scale(2)"/>
+  <use href="#seed-sticker" transform="translate(400 240) rotate(10)  scale(1.0)"/>
+  <use href="#pap-sticker" transform="translate(500 220) rotate(5)   scale(1.1)"/>
+  <use href="#ring-sticker" transform="translate(620 260) rotate(0)   scale(0.8)"/>
+  <use href="#seed-sticker" transform="translate(720 240) rotate(-15) scale(1.4)"/>
+
+  <!-- Row C -->
+  <use href="#ring-sticker" transform="translate(60 380)  rotate(0)   scale(1.2)"/>
+  <use href="#pap-sticker" transform="translate(170 400) rotate(35)  scale(1.0)"/>
+  <use href="#seed-sticker" transform="translate(280 390) rotate(-20) scale(1.5)"/>
+  <use href="#pap-sticker" transform="translate(380 410) rotate(-10) scale(1.3)"/>
+  <use href="#dot-sticker" transform="translate(470 370) scale(1.8)"/>
+  <use href="#seed-sticker" transform="translate(560 400) rotate(25)  scale(1.1)"/>
+  <use href="#pap-sticker" transform="translate(670 390) rotate(-18) scale(1.2)"/>
+  <use href="#ring-sticker" transform="translate(760 420) rotate(0)   scale(1.0)"/>
+
+  <!-- Row D -->
+  <use href="#pap-sticker" transform="translate(50 540)  rotate(20)  scale(1.1)"/>
+  <use href="#seed-sticker" transform="translate(140 570) rotate(45)  scale(1.3)"/>
+  <use href="#ring-sticker" transform="translate(250 540) rotate(0)   scale(1.4)"/>
+  <use href="#pap-sticker" transform="translate(360 560) rotate(-30) scale(1.0)"/>
+  <use href="#seed-sticker" transform="translate(450 540) rotate(0)   scale(1.5)"/>
+  <use href="#dot-sticker" transform="translate(530 580) scale(2.2)"/>
+  <use href="#pap-sticker" transform="translate(620 550) rotate(15)  scale(1.3)"/>
+  <use href="#ring-sticker" transform="translate(740 580) rotate(0)   scale(0.9)"/>
+
+  <!-- Row E -->
+  <use href="#seed-sticker" transform="translate(30 720)  rotate(-40) scale(1.1)"/>
+  <use href="#ring-sticker" transform="translate(140 730) rotate(0)   scale(1.3)"/>
+  <use href="#pap-sticker" transform="translate(260 710) rotate(10)  scale(1.2)"/>
+  <use href="#seed-sticker" transform="translate(360 730) rotate(-10) scale(1.4)"/>
+  <use href="#pap-sticker" transform="translate(470 720) rotate(30)  scale(1.1)"/>
+  <use href="#ring-sticker" transform="translate(580 740) rotate(0)   scale(1.2)"/>
+  <use href="#dot-sticker" transform="translate(650 700) scale(1.6)"/>
+  <use href="#seed-sticker" transform="translate(720 720) rotate(20)  scale(1.0)"/>
+
+  <!-- Row F -->
+  <use href="#pap-sticker" transform="translate(70 880)  rotate(-20) scale(1.3)"/>
+  <use href="#seed-sticker" transform="translate(180 900) rotate(15)  scale(1.2)"/>
+  <use href="#ring-sticker" transform="translate(280 870) rotate(0)   scale(1.0)"/>
+  <use href="#pap-sticker" transform="translate(400 890) rotate(0)   scale(1.4)"/>
+  <use href="#seed-sticker" transform="translate(500 870) rotate(-25) scale(1.3)"/>
+  <use href="#pap-sticker" transform="translate(600 890) rotate(22)  scale(1.1)"/>
+  <use href="#dot-sticker" transform="translate(680 870) scale(1.9)"/>
+  <use href="#ring-sticker" transform="translate(760 900) rotate(0)   scale(1.1)"/>
+
+  <!-- Row G -->
+  <use href="#seed-sticker" transform="translate(40 1060) rotate(30)  scale(1.4)"/>
+  <use href="#pap-sticker" transform="translate(150 1080) rotate(-15) scale(1.1)"/>
+  <use href="#ring-sticker" transform="translate(260 1060) rotate(0)   scale(1.2)"/>
+  <use href="#seed-sticker" transform="translate(360 1080) rotate(20)  scale(1.3)"/>
+  <use href="#pap-sticker" transform="translate(470 1060) rotate(-10) scale(1.2)"/>
+  <use href="#dot-sticker" transform="translate(560 1100) scale(1.7)"/>
+  <use href="#ring-sticker" transform="translate(640 1070) rotate(0)   scale(1.1)"/>
+  <use href="#pap-sticker" transform="translate(740 1080) rotate(28)  scale(1.0)"/>
+</svg>
